@@ -1,0 +1,66 @@
+# FPLO-export raw blocks; arrays in raw.bin in this order
+relativistic_full T
+int_bytes 8
+nsite 6
+nsort 6
+nvdim 212
+nchidim 64
+ncdim 64
+ocivvdim 7512
+ocivcdim 2400
+tcivvdim 1032720
+tcivcdim 309120
+npairsmax_alloc 31
+lattice_constants   6.0170135820595689E+00   6.0170135820641928E+00   5.6290663940095733E+01
+lattice_vectors   5.2108866170354764E+00  -3.0085067909329868E+00   0.0000000000000000E+00   0.0000000000000000E+00   6.0170135820641928E+00   0.0000000000000000E+00   0.0000000000000000E+00   0.0000000000000000E+00   5.6290663940095733E+01
+reciprocal_lattice_vectors   1.2057804686516382E+00   0.0000000000000000E+00   0.0000000000000000E+00   6.0289023430595812E-01   1.0442365172498216E+00   0.0000000000000000E+00   0.0000000000000000E+00   0.0000000000000000E+00   1.1162038013739051E-01
+elements Mo Mo S S S S
+array isrt int nsite
+array tau real 3,nsite
+array vblockstart int nsite
+array vblockend int nsite
+array chiblockstart int nsite
+array chiblockend int nsite
+array npairs int nsite,nsite
+array pairs real 3,npairsmax_alloc,nsite,nsite
+array ocivvindex int nsite
+array ocivcindex int nsite
+array tcivvindex int npairsmax_alloc,nsite,nsite
+array tcivcindex int npairsmax_alloc,nsite,nsite
+array cenergy real nchidim
+array oci_vv real ocivvdim
+array oci_vHv complex ocivvdim
+array oci_vchi complex ocivcdim
+array oci_vHchi complex ocivcdim
+array tci_vv complex tcivvdim
+array tci_vHv complex tcivvdim
+array tci_vchi complex tcivcdim
+array tci_vHchi complex tcivcdim
+# extra sections (FPLO_EXPORT_RAW_EXTRA), appended after the arrays above
+extra_sections labels,sigma,position
+nvsmx 38
+nchismx 28
+# labels: one entry per valence row; lab_twoj = 2j (full-rel) or -1 (scalar-rel);
+#   lab_twom = 2*mu (full-rel) or 2*m (scalar-rel, real-harmonic index m=-l..l)
+array lab_site int nvdim
+array lab_sort int nvdim
+array lab_ivr int nvdim
+array lab_n int nvdim
+array lab_l int nvdim
+array lab_kappa int nvdim
+array lab_twoj int nvdim
+array lab_twom int nvdim
+array lab_semicore int nvdim
+# sigma (x,y,z, global axes): same index conventions as oci_vv/tci_vv/oci_vchi/tci_vchi
+array sig_oci_vv complex ocivvdim,3
+array sig_tci_vv complex tcivvdim,3
+array sig_oci_vchi complex ocivcdim,3
+array sig_tci_vchi complex tcivcdim,3
+array sig_chichi complex nchismx,nchismx,nsite,3
+# position (Bohr, x,y,z): matrix element <i|r - X_j|j>, origin at the ket centre
+position_origin ket
+array pos_oci_vv complex ocivvdim,3
+array pos_tci_vv complex tcivvdim,3
+array pos_oci_vchi complex ocivcdim,3
+array pos_tci_vchi complex tcivcdim,3
+array pos_chichi complex nchismx,nchismx,nsite,3

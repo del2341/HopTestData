@@ -1,0 +1,19 @@
+# FPLO-export KREF: per-k matrices from FPLO's own rlomatrix/lomatrix + ccovalSH
+# (+ ccovalbVSfull for sigma, ccovalRfull for position); kref.bin = Fortran stream,
+# for each k the per_k blocks below in this order, column-major
+# qq: Cartesian Bohr^-1, Bloch phase exp(-i qq.pairs) for vv as in rlomatrix
+# H, S: Hartree, after ccovalSH and before checkhermes (not hermitized)
+# R: Bohr, <i|r - X_j|j> (origin at the ket centre); R_raw before the core correction;
+#   R_fplo = FPLO ccovalRfull (second correction term element-wise conjugated);
+#   R_noconj = same with that term not conjugated
+nk 3
+nvdim 88
+nchidim 120
+relativistic_full T
+per_k qq real 3
+per_k H complex nvdim,nvdim
+per_k S complex nvdim,nvdim
+per_k sigma complex nvdim,nvdim,3
+per_k R_raw complex nvdim,nvdim,3
+per_k R_fplo complex nvdim,nvdim,3
+per_k R_noconj complex nvdim,nvdim,3
